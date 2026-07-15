@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Location Permission -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.BODY_SENSORS"/>
+    <!-- Step-Counter Permission -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.POWER_MAGAGER" />
+    <uses-permission
+        android:name="android.permission.DEVICE_POWER"
+        tools:ignore="ProtectedPermissions" />
+    <!-- Post Notification -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <uses-feature
+        android:name="android.hardware.sensor.stepcounter"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/icon"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/icon"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Fitness_Tracking_App"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="31">
+        <activity
+            android:name=".Process.ActivityRecordDetails"
+            android:exported="false" />
+        <activity
+            android:name=".Process.ProfileSetup"
+            android:exported="false" />
+        <activity
+            android:name=".Process.GoalSetUp"
+            android:exported="false" />
+        <activity
+            android:name=".Activity.WalkingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activity.WeightLiftingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activity.CyclingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activity.RunningActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Process.MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Process.RegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Process.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Process.IntroActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+<!--Geo Location-->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyADTePFeRZO8JHyAPCHorYmLPYhiwmrCSM" />
+
+        <service android:name=".Process.DailyCheckService" />
+
+<!--Notification-->
+        <receiver
+            android:name=".Process.GoalNotificationReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
